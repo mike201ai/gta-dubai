@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>201 · Dubai Drive</title>
+    <meta name="theme-color" content="#201d39" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Dubai Drive, een speelbare 3D-wijk aan het water"></canvas>
+    <header>
+      <div class="where">
+        <b id="district">Downtown Dubai</b>
+        <div><i data-icon="sun"></i>18:42</div>
+      </div>
+    </header>
+    <nav>
+      <button id="view" aria-label="Vogelvlucht" title="Vogelvlucht (V)" data-icon="view"></button>
+      <button id="audio" aria-label="Geluid aan" title="Geluid" data-icon="mute"></button>
+      <button id="pause" aria-label="Pauze" title="Pauze (Esc)" data-icon="pause"></button>
+    </nav>
+    <button id="radar" title="Kaart (M)" aria-label="Kaart openen">
+      <canvas width="416" height="416" id="mini"></canvas><span>N</span>
+    </button>
+    <button id="return" hidden>Terug naar straatniveau</button>
+    <div id="goal" hidden></div>
+    <div id="marker" hidden></div>
+    <div id="speed" hidden><span id="gear">D</span><b>0</b> km/u</div>
+    <button id="interact"><kbd>E</kbd><strong>Instappen</strong></button>
+    <footer>
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <b id="verb">Lopen</b></span>
+      <button id="map"><kbd>M</kbd>Kaart</button>
+      <button id="help" title="Besturing" aria-label="Besturing" data-icon="help"></button>
+    </footer>
+    <button id="brake" data-key="Space" hidden>Rem</button>
+    <div id="mobile">
+      <button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button
+      ><button data-key="KeyD">→</button>
+    </div>
+    <div id="notice" hidden role="status"></div>
+    <dialog>
+      <button id="close" aria-label="Sluiten" data-icon="close"></button>
+      <section id="menu">
+        <small>201 &nbsp; / &nbsp; DUBAI DRIVE</small>
+        <h1>Pauze</h1>
+        <dl>
+          <dt>Lopen of rijden</dt>
+          <dd>W A S D &nbsp; / &nbsp; ↑ ← ↓ →</dd>
+          <dt>Vogelvlucht</dt>
+          <dd>V</dd>
+          <dt>Camera draaien</dt>
+          <dd>Slepen</dd>
+          <dt>In- of uitzoomen</dt>
+          <dd>Scrollen</dd>
+          <dt>Instappen, uitstappen of actie</dt>
+          <dd>E</dd>
+          <dt>Sprinten</dt>
+          <dd>Shift</dd>
+          <dt>Remmen</dt>
+          <dd>Spatie</dd>
+          <dt>Kaart</dt>
+          <dd>M</dd>
+          <dt>Pauze</dt>
+          <dd>Esc</dd>
+        </dl>
+        <button id="resume" class="primary">Verder spelen</button>
+        <button id="reset">Terug naar de boulevard</button>
+      </section>
+      <section id="atlas" hidden>
+        <small>DUBAI &nbsp; / &nbsp; <span id="count"></span></small>
+        <h1>Downtown Dubai</h1>
+        <canvas id="large" width="1200" height="936"></canvas>
+        <p>Kies een nummer op de kaart of een bestemming hieronder. Loop het laatste stuk vanaf de weg.</p>
+        <div id="places"></div>
+      </section>
+    </dialog>
+    <div id="load">201 <span>Dubai Drive</span></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
